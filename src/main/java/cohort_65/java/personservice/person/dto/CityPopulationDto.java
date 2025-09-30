@@ -11,4 +11,3 @@ public class CityPopulationDto {
     String city;
     Long population;
 }
-
