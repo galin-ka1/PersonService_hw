@@ -1,5 +1,6 @@
 package cohort_65.java.personservice.person.model;
 
+import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import lombok.*;
