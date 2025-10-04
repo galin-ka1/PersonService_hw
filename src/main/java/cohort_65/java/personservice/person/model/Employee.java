@@ -22,4 +22,6 @@ public class Employee extends Person {
         this.company = company;
         this.salary = salary;
     }
+
+
 }

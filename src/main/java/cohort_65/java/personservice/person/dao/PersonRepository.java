@@ -23,15 +23,22 @@ public interface PersonRepository extends JpaRepository<Person, Integer> {
             "FROM Person p GROUP BY p.address.city")
     List<CityPopulationDto> getCityPopulation();
 
-    @Query("SELECT new cohort_65.java.personservice.person.dto.EmployeeDto" +
-            "(e.salary, COUNT(e)) " +
-            "FROM Employee e " +
-            "WHERE e.salary BETWEEN :min AND :max " +
-            "GROUP BY e.salary")
-    List<EmployeeDto> getEmployeesBySalary(@Param("min") Integer min,
-                                           @Param("max") Integer max);
+    @Query("SELECT new cohort_65.java.personservice.person.dto.EmployeeDto(e.company, e.salary) FROM Employee e WHERE e.salary BETWEEN :min AND :max")
+    List<EmployeeDto> getEmployeesBySalary(Integer min, Integer max);
 
 
     @Query("SELECT c FROM Child c")
     List<Child> findAllChildren();
+
+    Object findByAgeLessThan(int i);
+
+    Object findBySalaryGreaterThan(int i);
+
+    Object countByCity(String ny);
+
+    Object findByAgeBetween(int i, int i1);
+
+    Object findByName(String john);
+
+    Object findByCity(String ny);
 }

@@ -21,6 +21,7 @@ public class PersonServiceImpl implements PersonService, CommandLineRunner {
 
     final PersonRepository personRepository;
     final ModelMapper modelMapper;
+    final PersonModelDtoMapper mapper;
 
     //TODO advanced
 
@@ -29,14 +30,15 @@ public class PersonServiceImpl implements PersonService, CommandLineRunner {
         if (personRepository.existsById(personDto.getId())) {
             return false;
         }
-        personRepository.save(modelMapper.map(personDto, Person.class));
+
+        personRepository.save(mapper.mapToModel(personDto));
         return true;
     }
 
     @Override
     public PersonDto findPersonById(Integer id) {
         Person person = personRepository.findById(id).orElseThrow(PersonNotFoundException::new);
-        return modelMapper.map(person, PersonDto.class);
+        return mapper.mapToDto(person);
     }
 
     @Override
@@ -102,9 +104,8 @@ public class PersonServiceImpl implements PersonService, CommandLineRunner {
         return personRepository.getEmployeesBySalary(min, max);
     }
 
-
-    @Override
-    public Iterable<ChildDto> findAllChildren() {
+     @Override
+     public Iterable<ChildDto> findAllChildren() {
         return personRepository.findAllChildren()
                 .stream()
                 .map(child -> modelMapper.map(child, ChildDto.class))

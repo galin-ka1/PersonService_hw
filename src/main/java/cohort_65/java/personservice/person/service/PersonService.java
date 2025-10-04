@@ -2,6 +2,8 @@ package cohort_65.java.personservice.person.service;
 
 import cohort_65.java.personservice.person.dto.*;
 
+import java.util.List;
+
 public interface PersonService {
     boolean addPerson(PersonDto personDto);
 
